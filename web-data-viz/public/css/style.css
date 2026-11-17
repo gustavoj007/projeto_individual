@@ -1,0 +1,1407 @@
+/* ==========================================================================
+   style.css — Paixão em Alta Velocidade
+   --------------------------------------------------------------------------
+   Este arquivo controla a APARÊNCIA de todas as páginas.
+   Ele está dividido em seções numeradas. Nas próximas etapas do projeto
+   vamos ACRESCENTAR no final as seções do login, do quiz e do desempenho.
+
+   Como ler uma regra de CSS:
+       seletor {            <- quem recebe o estilo (ex.: .botao = elementos com class="botao")
+         propriedade: valor;  <- o que muda (ex.: cor, tamanho, espaço)
+       }
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. VARIÁVEIS (as "cores e fontes" do site em um lugar só)
+   --------------------------------------------------------------------------
+   Uma variável é criada com dois traços (--nome) e usada com var(--nome).
+   Se um dia você quiser mudar o vermelho do site inteiro, muda aqui e pronto.
+   ========================================================================== */
+:root {
+  /* Cores de fundo (tema escuro) */
+  --fundo: #0b0c0e;            /* preto quase total: fundo das páginas */
+  --painel: #141619;           /* cinza muito escuro: cartões e seções */
+  --painel-claro: #1c1f23;     /* cinza escuro um pouco mais claro */
+  --linha: #33363b;            /* cor das linhas e bordas */
+
+  /* Cores de texto sobre fundo ESCURO */
+  --texto: #f6f5f1;            /* branco levemente quente */
+  --texto-suave: #b4b7bc;      /* cinza claro (boa leitura no fundo escuro) */
+
+  /* Cores das seções CLARAS (papel) */
+  --papel: #efeee9;            /* fundo claro */
+  --texto-escuro: #111316;     /* texto principal sobre o papel */
+  --texto-suave-escuro: #55595f; /* texto secundário sobre o papel */
+
+  /* Vermelho da identidade visual */
+  --vermelho: #ef352e;         /* detalhes, números, linhas */
+  --vermelho-botao: #d62a24;   /* um pouco mais escuro: o texto branco fica legível */
+
+  /* Fontes (carregadas pelo <link> do Google Fonts no <head> de cada HTML).
+     Depois da fonte principal vêm as "reservas", usadas se ela não carregar. */
+  --fonte-titulo: "Barlow Condensed", Impact, sans-serif;
+  --fonte-texto: "Inter", Arial, sans-serif;
+  --fonte-mono: "IBM Plex Mono", monospace;
+
+  /* Margem lateral das páginas: 5vw = 5% da largura da tela */
+  --margem: 5vw;
+}
+
+
+/* ==========================================================================
+   2. RESET E BASE
+   --------------------------------------------------------------------------
+   Cada navegador tem um estilo "de fábrica" diferente. Aqui nós zeramos o
+   básico para o site ficar igual em todos.
+   ========================================================================== */
+
+/* Em TODOS os elementos: width e height passam a incluir padding e borda.
+   Isso evita surpresas na hora de calcular tamanhos. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Remove as margens de fábrica dos elementos de texto */
+body,
+h1,
+h2,
+h3,
+p,
+figure,
+blockquote {
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;   /* links com #id rolam suavemente até o destino */
+  background: var(--fundo);
+}
+
+body {
+  min-width: 320px;          /* largura mínima: celulares pequenos */
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--fonte-texto);
+  line-height: 1.7;          /* espaço entre linhas (1.7 x o tamanho da letra) */
+}
+
+/* Títulos usam a fonte condensada e em negrito */
+h1,
+h2,
+h3 {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  line-height: 0.98;         /* títulos grandes precisam de linhas mais juntas */
+}
+
+/* Elementos com o atributo "hidden" ficam realmente escondidos */
+[hidden] {
+  display: none !important;
+}
+
+
+/* ==========================================================================
+   3. CABEÇALHO E MENU (aparece em todas as páginas)
+   ========================================================================== */
+
+.cabecalho {
+  min-height: 96px;
+  padding: 0 var(--margem);              /* 0 em cima/baixo, margem nos lados */
+  border-bottom: 1px solid var(--linha);
+  display: flex;                         /* flex = coloca os filhos em linha */
+  align-items: center;                   /* centraliza na vertical */
+  justify-content: space-between;        /* logo à esquerda, botão à direita */
+  gap: 16px;                             /* espaço entre os filhos */
+}
+
+/* Logo (xadrez + nome) */
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 23px;
+  line-height: 0.95;
+  color: var(--texto);
+  text-decoration: none;                 /* tira o sublinhado do link */
+}
+
+/* Bandeirinha quadriculada: grade de 3 colunas com 9 quadradinhos */
+.xadrez {
+  display: grid;                         /* grid = organiza em linhas e colunas */
+  grid-template-columns: repeat(3, 10px);/* 3 colunas de 10px */
+}
+.xadrez i {
+  width: 10px;
+  height: 10px;
+  background: var(--texto);              /* quadrados brancos... */
+}
+.xadrez i:nth-child(even) {
+  background: var(--vermelho);           /* ...e os pares ficam vermelhos */
+}
+
+/* Menu de navegação */
+.menu {
+  display: flex;
+  gap: 32px;
+}
+.menu a {
+  color: var(--texto-suave);
+  text-decoration: none;
+  font-size: 14px;
+  padding: 8px 0;
+  border-bottom: 2px solid transparent;  /* linha invisível (só reserva o espaço) */
+}
+.menu a:hover {
+  color: var(--texto);                   /* passou o mouse: fica branco */
+}
+.menu a.ativo {                          /* página em que o usuário está */
+  color: var(--texto);
+  font-weight: 600;
+  border-bottom-color: var(--vermelho);  /* linha vermelha embaixo */
+}
+
+
+/* ==========================================================================
+   4. BOTÕES (são links <a> com cara de botão)
+   ========================================================================== */
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 26px;
+  font-family: var(--fonte-texto);
+  font-weight: 600;
+  font-size: 14px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  text-decoration: none;
+  cursor: pointer;                       /* mãozinha ao passar o mouse */
+}
+
+/* Botão principal: fundo vermelho */
+.botao-vermelho {
+  background: var(--vermelho-botao);
+  border-color: var(--vermelho-botao);
+  color: var(--texto);
+}
+.botao-vermelho:hover {
+  background: #b9211c;                   /* vermelho mais escuro ao passar o mouse */
+}
+
+/* Botão secundário: só o contorno */
+.botao-contorno {
+  background: var(--painel);
+  border-color: var(--linha);
+  color: var(--texto);
+}
+.botao-contorno:hover {
+  border-color: var(--vermelho);
+}
+
+/* Versão menor (usada no cabeçalho) */
+.botao-pequeno {
+  min-height: 40px;
+  padding: 0 22px;
+  font-size: 13px;
+}
+
+/* Grupo de botões lado a lado; se faltar espaço, o de baixo "quebra" a linha */
+.grupo-botoes {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+
+/* ==========================================================================
+   5. PEÇAS REUTILIZÁVEIS (etiqueta, texto mono)
+   ========================================================================== */
+
+/* "Etiqueta": o textinho pequeno em cima dos títulos, com uma barra vermelha */
+.etiqueta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--fonte-mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;                /* espaço extra entre as letras */
+  color: var(--texto-suave);
+}
+/* ::before cria um elemento "fantasma" ANTES do texto — aqui, a barrinha vermelha */
+.etiqueta::before {
+  content: "";                           /* sem conteúdo: é só um desenho */
+  width: 20px;
+  height: 3px;
+  background: var(--vermelho);
+}
+/* Versão para seções de fundo claro */
+.etiqueta-escura {
+  color: var(--texto-suave-escuro);
+}
+
+/* Texto pequeno em fonte "máquina de escrever" */
+.mono {
+  font-family: var(--fonte-mono);
+  font-size: 12px;
+}
+
+
+/* ==========================================================================
+   6. HOME — SEÇÃO DE ABERTURA (HERO)
+   ========================================================================== */
+
+.hero {
+  min-height: 700px;
+  padding: 52px var(--margem) 0;
+  display: flex;
+  flex-direction: column;                /* filhos um embaixo do outro */
+  justify-content: space-between;        /* topo, texto e base bem espaçados */
+  /* Fundo feito só com CSS (sem imagem): um brilho vermelho + degradê escuro.
+     Para usar uma FOTO no lugar, troque a linha "background" abaixo por:
+       background: linear-gradient(90deg, rgba(11,12,14,.95), rgba(11,12,14,.3)),
+                   url("../assets/imgs/SUA-FOTO.jpg") center/cover;
+     (o "../" sobe da pasta css/ para a pasta public/ antes de entrar em assets/) */
+  background:
+    radial-gradient(circle at 80% 30%, rgba(239, 53, 46, 0.35), transparent 45%),
+    linear-gradient(135deg, #0b0c0e, #1c1f23);
+}
+
+/* Faixas de cima e de baixo do hero */
+.hero-topo,
+.hero-base {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--fonte-mono);
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+.hero-base {
+  height: 82px;
+  border-top: 1px solid var(--linha);
+}
+
+/* Bloco do título e dos botões */
+.hero-texto {
+  width: min(760px, 80vw);               /* o MENOR entre 760px e 80% da tela */
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+.hero-texto h1 {
+  /* clamp(mínimo, ideal, máximo): o tamanho acompanha a tela, mas com limites */
+  font-size: clamp(64px, 8.9vw, 128px);
+  line-height: 0.91;
+}
+.hero-texto h1 em {
+  font-style: normal;                    /* <em> vem em itálico; aqui só queremos a cor */
+  color: var(--vermelho);
+}
+.hero-texto > p {                        /* ">" = só o <p> que é filho DIRETO */
+  font-size: 17px;
+  color: var(--texto-suave);
+  max-width: 470px;
+}
+
+
+/* ==========================================================================
+   7. SEÇÕES CLARAS (fundo de papel) — manifesto, comparação, convite
+   ========================================================================== */
+
+.secao-clara {
+  background: var(--papel);
+  color: var(--texto-escuro);
+}
+
+/* Manifesto: título à esquerda, texto à direita */
+.manifesto {
+  padding: 74px var(--margem);
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;      /* "fr" = fração do espaço disponível */
+  gap: 80px;
+  align-items: center;
+}
+.manifesto h2,
+.comparacao h2 {
+  font-size: clamp(48px, 4.3vw, 62px);
+  margin-top: 24px;
+}
+.manifesto p {
+  color: var(--texto-suave-escuro);
+}
+.pilares {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 22px;
+  font-size: 13px;
+  color: var(--texto-escuro);
+}
+
+
+/* ==========================================================================
+   8. HOME — CARTÕES DA F1 E DO WEC
+   ========================================================================== */
+
+.universos {
+  padding: 88px var(--margem);
+  display: grid;
+  grid-template-columns: 1fr 1fr;        /* dois cartões do mesmo tamanho */
+  gap: 24px;
+}
+.cartao-universo {
+  background: var(--painel);
+  border: 1px solid var(--linha);
+  padding: 40px;
+}
+.cartao-universo h2 {
+  font-size: 56px;
+  margin: 22px 0;
+}
+.cartao-universo p {
+  color: var(--texto-suave);
+}
+
+/* Três números em destaque dentro de cada cartão */
+.estatisticas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 28px;
+}
+.estatisticas strong {
+  display: block;                        /* ocupa a linha inteira */
+  font: 600 36px var(--fonte-titulo);    /* atalho: peso, tamanho e fonte juntos */
+  line-height: 1.1;
+}
+.estatisticas span {
+  font: 400 11px var(--fonte-mono);
+  color: var(--texto-suave);
+}
+
+
+/* ==========================================================================
+   9. HOME — TABELA DE COMPARAÇÃO
+   ========================================================================== */
+
+.comparacao {
+  padding: 80px var(--margem);
+}
+/* Se a tabela for mais larga que a tela, ela rola para o lado (no celular) */
+.tabela-rolagem {
+  overflow-x: auto;
+  margin-top: 38px;
+}
+.comparativo {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;             /* junta as bordas das células */
+}
+.comparativo th,
+.comparativo td {
+  text-align: left;
+  padding: 18px 12px;
+  border-bottom: 1px solid #d2d2cd;
+  font-size: 14px;
+  color: var(--texto-suave-escuro);
+}
+/* Linha de títulos da tabela */
+.comparativo thead th {
+  border-bottom: 2px solid var(--texto-escuro);
+  font: 600 28px var(--fonte-titulo);
+  color: var(--texto-escuro);
+}
+/* Primeira coluna (nome de cada linha) */
+.comparativo tbody th {
+  color: var(--texto-escuro);
+  font-weight: 600;
+}
+
+
+/* ==========================================================================
+   10. GALERIA DE FOTOS (fotos definidas por caminho no HTML: <img src="...">)
+   ========================================================================== */
+
+.galeria {
+  padding: 88px var(--margem);
+  background: var(--painel);
+}
+.galeria-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+.galeria-topo h2 {
+  font-size: 64px;
+  margin-top: 20px;
+}
+.galeria-topo p {
+  max-width: 340px;
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+
+/* Grade: uma coluna grande + uma coluna com duas fileiras */
+.grade-fotos {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 16px;
+}
+.grade-fotos-lado {
+  display: grid;
+  gap: 16px;
+}
+.par-fotos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* Cada espaço de foto é uma <figure> com uma <img> e uma legenda por cima */
+.espaco-foto {
+  position: relative;                    /* base para posicionar a foto dentro */
+  height: 214px;
+  border: 1px solid var(--linha);
+  background: var(--painel-claro);       /* aparece atrás da foto enquanto ela carrega */
+  overflow: hidden;                      /* corta o que passar das bordas */
+  display: flex;
+  align-items: flex-end;                 /* a legenda fica no rodapé do espaço */
+}
+.espaco-alto {
+  height: 444px;
+}
+
+/* A foto cobre o espaço inteiro */
+.espaco-foto img {
+  position: absolute;
+  inset: 0;                              /* atalho: topo, direita, base e esquerda = 0 */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;                     /* preenche o espaço cortando as sobras, sem deformar */
+}
+
+/* Legenda por cima da foto. O degradê escuro embaixo ajuda a ler o texto
+   (a legenda vem DEPOIS da <img> no HTML, por isso fica na frente dela) */
+.foto-legenda {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 48px 24px 20px;
+  background: linear-gradient(to top, rgba(11, 12, 14, 0.9), transparent);
+  color: var(--texto);
+  font-size: 13px;
+}
+.foto-legenda small {
+  font: 400 11px var(--fonte-mono);
+  color: var(--texto-suave);
+  margin-top: 6px;
+}
+
+
+/* ==========================================================================
+   11. HOME — CONVITE E CHAMADA PARA O QUIZ
+   ========================================================================== */
+
+.convite {
+  padding: 88px var(--margem);
+  display: grid;
+  grid-template-columns: 370px 1fr;      /* foto de 370px + texto no resto */
+  gap: 80px;
+  align-items: center;
+}
+.convite h2 {
+  font-size: clamp(44px, 4.5vw, 62px);
+  margin: 24px 0;
+}
+.convite p {
+  color: var(--texto-suave-escuro);
+  margin-bottom: 24px;
+}
+
+/* Faixa vermelha que convida para o quiz */
+.faixa-quiz {
+  padding: 64px var(--margem);
+  background: var(--vermelho-botao);
+}
+.faixa-quiz h2 {
+  font-size: clamp(44px, 5vw, 64px);
+  margin: 16px 0;
+}
+.faixa-quiz p {
+  margin-bottom: 20px;
+}
+/* Botão de contorno dentro da faixa vermelha: fundo escuro para dar contraste */
+.faixa-quiz .botao-contorno {
+  background: var(--fundo);
+}
+
+
+/* ==========================================================================
+   12. RODAPÉ
+   ========================================================================== */
+
+.rodape {
+  padding: 24px var(--margem);
+  border-top: 1px solid var(--linha);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+.rodape small {
+  color: var(--texto-suave);
+  font-size: 12px;
+}
+
+
+/* ==========================================================================
+   13. PÁGINA "MINHA HISTÓRIA"
+   ========================================================================== */
+
+/* Abertura da página: título + uma foto */
+.historia-abertura {
+  padding: 60px var(--margem) 72px;
+  display: grid;
+  grid-template-columns: 1fr 430px;
+  gap: 64px;
+  align-items: center;
+}
+.historia-abertura h1 {
+  font-size: clamp(56px, 6.8vw, 98px);
+  margin: 28px 0;
+}
+.historia-abertura p {
+  max-width: 590px;
+  color: var(--texto-suave);
+  font-size: 17px;
+  margin-bottom: 20px;
+}
+.historia-abertura .espaco-foto {
+  height: 520px;
+}
+
+/* A partir daqui a página fica clara (papel) */
+.pagina-historia {
+  background: var(--papel);
+  color: var(--texto-escuro);
+}
+
+/* Índice com links para os capítulos (links com #id rolam até o capítulo) */
+.indice-historia {
+  padding: 28px var(--margem);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  border-bottom: 1px solid #d2d2cd;
+  font: 400 12px var(--fonte-mono);
+}
+.indice-historia a {
+  color: var(--texto-suave-escuro);
+  text-decoration: none;
+}
+.indice-historia a:hover {
+  color: var(--vermelho-botao);
+}
+
+/* Cada capítulo tem 3 colunas: número | texto | foto/citação/cartão */
+.capitulo {
+  padding: 88px var(--margem);
+  display: grid;
+  grid-template-columns: 130px minmax(300px, 1.15fr) minmax(280px, 0.9fr);
+  gap: 40px;
+  align-items: start;
+}
+.capitulo-escuro {                       /* capítulos 2 e 4: fundo escuro */
+  background: var(--painel);
+  color: var(--texto);
+}
+
+/* Coluna da esquerda: número grande + barra + nome do capítulo */
+.capitulo-lateral {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.capitulo-lateral b {
+  font: 600 88px/0.9 var(--fonte-titulo); /* "88px/0.9" = tamanho / altura da linha */
+  color: var(--texto-suave-escuro);
+}
+.capitulo-escuro .capitulo-lateral b {
+  color: var(--texto-suave);
+}
+.capitulo-lateral i {
+  width: 32px;
+  height: 3px;
+  background: var(--vermelho);
+}
+.capitulo-lateral span {
+  font: 400 12px/1.6 var(--fonte-mono);
+  color: var(--texto-suave-escuro);
+}
+.capitulo-escuro .capitulo-lateral span {
+  color: var(--texto-suave);
+}
+
+/* Texto do capítulo */
+.capitulo-texto h2 {
+  font-size: clamp(42px, 4.5vw, 60px);
+  margin: 26px 0;
+}
+.capitulo-texto p {
+  color: var(--texto-suave-escuro);
+  font-size: 16px;
+  margin-top: 14px;
+}
+.capitulo-escuro .capitulo-texto p {
+  color: var(--texto-suave);
+}
+
+/* Citação do capítulo 2 */
+.capitulo blockquote {
+  border-left: 2px solid var(--vermelho);
+  padding-left: 36px;
+  display: flex;
+  flex-direction: column;
+}
+.capitulo blockquote strong {
+  font: 700 clamp(34px, 3.4vw, 48px)/0.98 var(--fonte-titulo);
+  color: var(--texto);
+}
+.capitulo blockquote small {
+  font: 400 12px var(--fonte-mono);
+  color: var(--texto-suave);
+  margin-top: 20px;
+}
+
+/* Cartão do autor (capítulo 4) */
+.cartao-autor {
+  background: var(--fundo);
+  border: 1px solid var(--linha);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--texto);
+}
+.cartao-autor h3 {
+  font-size: 34px;
+}
+.cartao-autor p {
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+
+/* Fechamento da página */
+.historia-final {
+  background: var(--fundo);
+  padding: 40px var(--margem) 70px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.historia-final h2 {
+  font-size: clamp(30px, 3.4vw, 42px);
+  color: var(--texto);
+}
+
+
+/* ==========================================================================
+   14. LOGIN E CADASTRO
+   ========================================================================== */
+
+/* A tela é dividida em duas colunas: frase de destaque (44%) + formulário */
+.auth {
+  min-height: calc(100vh - 96px);        /* calc: conta feita pelo CSS (altura da tela - cabeçalho) */
+  display: grid;
+  grid-template-columns: 44% 1fr;
+}
+
+/* Lado esquerdo (decoração): fundo só com CSS, no mesmo estilo da abertura da Home */
+.auth-lateral {
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;        /* etiqueta no topo, texto embaixo */
+  background:
+    radial-gradient(circle at 20% 80%, rgba(239, 53, 46, 0.3), transparent 50%),
+    linear-gradient(160deg, #1c1f23, #0b0c0e);
+}
+.auth-lateral h1 {
+  font-size: clamp(52px, 5.4vw, 76px);
+}
+.auth-lateral p {
+  max-width: 430px;
+  color: var(--texto-suave);
+  margin: 24px 0;
+}
+
+/* Lado direito: título + formulário centralizados na vertical */
+.auth-painel {
+  padding: 72px clamp(24px, 8vw, 110px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 30px;
+}
+.auth-painel h1 {
+  font-size: clamp(44px, 4.5vw, 64px);
+  margin: 18px 0;
+}
+.auth-painel > div > p {
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+
+/* Conjunto dos campos (uma <div>, não um <form>) */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.formulario .botao {
+  width: 100%;                           /* o botão ocupa a largura toda */
+}
+
+/* Cada campo: o texto em cima e a caixa de digitar embaixo */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.campo input {
+  height: 50px;
+  padding: 0 16px;
+  border: 1px solid var(--linha);
+  border-radius: 4px;
+  background: var(--painel);
+  color: var(--texto);
+  font: 400 14px var(--fonte-texto);
+}
+.campo input:focus {                     /* :focus = o campo que está sendo digitado agora */
+  border-color: var(--vermelho);
+  outline: 2px solid var(--vermelho);    /* contorno bem visível (ajuda quem usa o teclado) */
+}
+
+/* Caixinha "Mostrar senha": texto e caixa lado a lado */
+.campo-check {
+  flex-direction: row;
+  align-items: center;
+  color: var(--texto-suave);
+  font-weight: 400;
+}
+.campo-check input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--vermelho);         /* cor da caixinha marcada */
+}
+
+/* Caixa de mensagem (erro ou sucesso), mostrada pelo JavaScript */
+.mensagem {
+  padding: 12px 16px;
+  border-left: 3px solid;
+  font-size: 14px;
+}
+.mensagem-erro {
+  color: #ff9a95;
+  background: #331714;
+  border-left-color: var(--vermelho);
+}
+.mensagem-sucesso {
+  color: #8fe0a6;
+  background: #14291c;
+  border-left-color: #3fbf68;
+}
+.mensagem-info {                         /* aviso neutro, ex.: "Salvando..." */
+  color: var(--texto-suave);
+  background: var(--painel-claro);
+  border-left-color: var(--linha);
+}
+
+/* Telas de "carregando" e de erro ao falar com a API (quiz e desempenho) */
+.estado-pagina {
+  padding: 48px var(--margem);
+}
+.estado-erro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+/* "Ainda não tem conta? Cadastre-se" */
+.auth-troca {
+  text-align: center;
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+.auth-troca a {
+  color: var(--vermelho);
+  font-weight: 600;
+  text-decoration: none;
+}
+.auth-troca a:hover {
+  text-decoration: underline;
+}
+
+
+/* ==========================================================================
+   15. QUIZ
+   ========================================================================== */
+
+/* Área do quiz: espaço em volta de tudo */
+.quiz-pagina {
+  padding: 48px var(--margem) 60px;
+  min-height: calc(100vh - 96px);
+}
+.quiz-titulo {
+  margin-bottom: 34px;
+}
+.quiz-titulo h1 {
+  font-size: clamp(48px, 4.8vw, 68px);
+  margin: 18px 0;
+}
+.quiz-titulo p {
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+
+/* Duas colunas: cartão da pergunta (3 partes) + quadro lateral (1,1 parte).
+   minmax(0, 3fr) permite a coluna encolher sem estourar a tela. */
+.quiz-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(260px, 1.1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* Cartão da pergunta e quadro lateral: mesmo visual de "cartão" */
+.cartao-pergunta,
+.guia-quiz {
+  background: var(--painel);
+  border: 1px solid var(--linha);
+  border-radius: 6px;
+  padding: 36px;
+}
+
+/* Linha de cima do cartão: "PERGUNTA 1 / 10" e a categoria */
+.pergunta-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: var(--texto-suave);
+  font: 400 12px var(--fonte-mono);
+}
+.categoria-selo {
+  background: #331714;
+  color: var(--texto);
+  padding: 8px 12px;
+}
+
+/* Barra de progresso: 10 barrinhas; as alcançadas ficam vermelhas */
+.progresso {
+  display: flex;
+  gap: 6px;
+  margin: 16px 0 28px;
+}
+.progresso i {
+  flex: 1;
+  height: 4px;
+  background: var(--linha);
+}
+.progresso i.ativa {
+  background: var(--vermelho);
+}
+
+.cartao-pergunta h2 {
+  font-size: clamp(30px, 3.4vw, 46px);
+  text-transform: uppercase;             /* deixa o texto em MAIÚSCULAS só visualmente */
+}
+.dica {
+  color: var(--texto-suave);
+  font-size: 13px;
+  margin: 16px 0;
+}
+
+/* As 4 alternativas, uma embaixo da outra */
+.alternativas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+/* A bolinha (radio) fica invisível, mas continua funcionando com o teclado */
+.alternativas input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+/* O "botão" que o usuário vê: o <label> */
+.alternativa {
+  min-height: 64px;
+  padding: 14px 20px;
+  background: var(--fundo);
+  border: 1px solid var(--linha);
+  border-radius: 4px;
+  color: var(--texto-suave);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+}
+.alternativa:hover {
+  border-color: var(--vermelho);
+}
+/* A letra (A, B, C, D) num quadradinho */
+.alternativa b {
+  flex-shrink: 0;                        /* não deixa o quadradinho ser espremido */
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  background: var(--painel-claro);
+  color: var(--texto);
+  font: 400 13px var(--fonte-mono);
+}
+
+/* Alternativa MARCADA pelo usuário:
+   "input:checked + .alternativa" = o label que vem logo depois do input marcado */
+.alternativas input:checked + .alternativa {
+  background: #331714;
+  border-color: var(--vermelho);
+  color: var(--texto);
+}
+.alternativas input:checked + .alternativa b {
+  background: var(--vermelho-botao);
+}
+/* Quando se navega pelo teclado, mostra um contorno no item em foco */
+.alternativas input:focus-visible + .alternativa {
+  outline: 2px solid var(--texto);
+  outline-offset: 2px;
+}
+/* Depois de confirmar, as alternativas ficam travadas */
+.alternativas input:disabled + .alternativa {
+  cursor: default;
+}
+.alternativas input:disabled + .alternativa:hover {
+  border-color: var(--linha);
+}
+
+/* Depois de confirmar: a certa fica verde e a errada, vermelha.
+   Estas regras vêm DEPOIS das de ":checked" de propósito: com a mesma força,
+   a regra que aparece por último no CSS é a que vale. */
+.alternativas input + .alternativa.certa {
+  background: #14291c;
+  border-color: #3fbf68;
+  color: var(--texto);
+}
+.alternativas input + .alternativa.certa b {
+  background: #3fbf68;
+  color: #0b0c0e;
+}
+.alternativas input + .alternativa.errada {
+  background: #331714;
+  border-color: var(--vermelho);
+  color: var(--texto);
+}
+.alternativas input + .alternativa.errada b {
+  background: var(--vermelho-botao);
+}
+
+/* Mensagens do quiz (aviso e explicação) usam a classe .mensagem da seção 14.
+   Aqui só damos um espaço em cima. */
+.cartao-pergunta .mensagem {
+  margin-top: 16px;
+}
+
+/* Botões do cartão: alinhados à direita */
+.acoes-quiz {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 28px;
+}
+
+/* Quadro lateral com as regras */
+.guia-quiz {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.guia-quiz h2 {
+  font-size: 34px;
+}
+.guia-quiz p {
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+.guia-quiz ul {
+  list-style: none;                      /* tira as bolinhas padrão da lista */
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+.guia-quiz li::before {
+  content: "✓ ";
+  color: var(--vermelho);
+}
+.guia-quiz a {
+  color: var(--vermelho);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Tela de resultado */
+.resultado-quiz {
+  min-height: 70vh;
+  padding: 90px var(--margem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.resultado-quiz h1 {
+  font-size: clamp(96px, 14vw, 140px);
+  color: var(--vermelho);
+  line-height: 1;
+}
+.resultado-quiz h2 {
+  font-size: clamp(36px, 4.5vw, 54px);
+}
+.resultado-quiz > p {
+  color: var(--texto-suave);
+  margin: 16px 0;
+}
+.resumo-categorias {
+  list-style: none;
+  margin: 0 0 28px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  color: var(--texto-suave);
+  font: 400 13px var(--fonte-mono);
+}
+.resumo-categorias strong {
+  color: var(--texto);
+}
+
+
+/* ==========================================================================
+   16. PAINEL "MEU DESEMPENHO"
+   ========================================================================== */
+
+.desempenho-pagina {
+  padding: 48px var(--margem) 60px;
+  min-height: calc(100vh - 96px);
+}
+
+/* Botão desligado (usado nos botões "Anterior" e "Próxima" quando não há para onde ir) */
+.botao:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;                   /* cursor de "proibido" */
+}
+.botao:disabled:hover {
+  border-color: var(--linha);            /* anula o efeito de passar o mouse */
+}
+
+/* Tela de "ainda sem tentativas" */
+.sem-dados {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 20px;
+}
+.sem-dados h1 {
+  font-size: clamp(48px, 5.5vw, 80px);
+}
+.sem-dados p {
+  color: var(--texto-suave);
+}
+
+/* Título do painel + botão "Nova tentativa" */
+.painel-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.painel-topo h1 {
+  font-size: clamp(44px, 4.8vw, 68px);
+  margin: 18px 0;
+}
+.painel-topo p {
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+
+/* Faixa com os botões para trocar de tentativa */
+.seletor-tentativa {
+  margin-top: 28px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  background: var(--painel);
+  border: 1px solid var(--linha);
+  border-radius: 5px;
+}
+.seletor-tentativa span {
+  flex: 1;                               /* o texto ocupa o espaço que sobra entre os botões */
+  min-width: 200px;
+  text-align: center;
+  font: 400 13px var(--fonte-mono);
+}
+
+.titulo-secao {
+  font-size: 27px;
+  margin: 38px 0 24px;
+}
+
+/* Os três números em destaque */
+.cartoes-metricas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.metrica {
+  background: var(--painel);
+  border: 1px solid var(--linha);
+  border-radius: 5px;
+  padding: 26px;
+}
+.metrica > span {
+  display: block;
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+.metrica strong {
+  display: block;
+  margin-top: 20px;
+  font: 600 58px/1 var(--fonte-titulo);
+}
+.metrica em {
+  margin-left: 8px;
+  font: 400 26px var(--fonte-titulo);
+  font-style: normal;
+  color: var(--texto-suave);
+}
+
+/* Os dois gráficos lado a lado */
+.graficos {
+  display: grid;
+  grid-template-columns: 1fr 1.45fr;
+  gap: 20px;
+  margin-top: 28px;
+}
+.grafico-cartao {
+  background: var(--painel);
+  border: 1px solid var(--linha);
+  border-radius: 5px;
+  padding: 28px;
+}
+.grafico-cartao h2 {
+  font-size: 30px;
+}
+.grafico-cartao p {
+  color: var(--texto-suave);
+  font-size: 12px;
+}
+/* O Chart.js precisa de uma caixa com altura definida e "position: relative"
+   para desenhar o gráfico do tamanho certo */
+.grafico-caixa {
+  position: relative;
+  height: 280px;
+  margin-top: 20px;
+}
+
+/* A dica "Seu próximo foco" */
+.dica-foco {
+  margin-top: 28px;
+  padding: 18px 24px;
+  background: var(--painel-claro);
+  border-left: 3px solid var(--vermelho);
+  font-size: 14px;
+}
+
+/* Tabela do histórico (rola para o lado se a tela for estreita) */
+.historico {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  border: 1px solid var(--linha);
+}
+.historico th,
+.historico td {
+  padding: 16px 20px;
+  text-align: left;
+  border-bottom: 1px solid var(--linha);
+  font-size: 13px;
+}
+.historico th {
+  background: var(--painel-claro);
+  color: var(--texto-suave);
+  font: 400 12px var(--fonte-mono);
+}
+/* Linha da tentativa selecionada */
+.historico .linha-selecionada td {
+  background: #2a1513;
+  color: var(--texto);
+}
+
+
+/* ==========================================================================
+   99. RESPONSIVO (celulares e tablets)
+   --------------------------------------------------------------------------
+   @media (max-width: 900px) significa: "as regras abaixo só valem quando a
+   tela tem 900px de largura OU MENOS". Aqui trocamos várias colunas por uma
+   coluna só e ajustamos o menu.
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  /* Cabeçalho: o menu desce para uma linha própria e pode rolar para o lado */
+  .cabecalho {
+    flex-wrap: wrap;
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+  .menu {
+    order: 3;                            /* "order" muda a ordem: o menu vai por último */
+    width: 100%;
+    overflow-x: auto;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .menu a {
+    white-space: nowrap;                 /* não quebra o texto do link em duas linhas */
+  }
+
+  .hero {
+    min-height: 600px;
+  }
+  .hero-topo span:last-child,
+  .hero-base span:last-child {
+    display: none;                       /* esconde textos secundários para caber */
+  }
+
+  /* Tudo o que era em colunas passa a ser uma coluna só */
+  .manifesto,
+  .universos,
+  .grade-fotos,
+  .convite,
+  .historia-abertura,
+  .capitulo {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .historia-abertura .espaco-foto {
+    height: 420px;
+  }
+  .capitulo-lateral {
+    flex-direction: row;                 /* número e nome lado a lado */
+    align-items: center;
+  }
+  .capitulo-lateral b {
+    font-size: 60px;
+  }
+
+  /* Login e cadastro: o formulário passa para baixo da frase de destaque */
+  .auth {
+    grid-template-columns: 1fr;
+  }
+  .auth-lateral {
+    padding: 32px var(--margem);
+    min-height: 320px;
+  }
+  .auth-painel {
+    padding: 56px var(--margem);
+  }
+
+  /* Quiz: o quadro lateral passa para baixo do cartão da pergunta */
+  .quiz-layout {
+    grid-template-columns: 1fr;
+  }
+
+  /* Desempenho: cartões e gráficos ficam um embaixo do outro */
+  .cartoes-metricas,
+  .graficos {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .marca {
+    font-size: 18px;
+  }
+  .cartao-universo {
+    padding: 28px;
+  }
+  .cartao-universo h2,
+  .galeria-topo h2 {
+    font-size: 44px;
+  }
+  .estatisticas {
+    gap: 10px;
+  }
+  .estatisticas strong {
+    font-size: 28px;
+  }
+  .par-fotos {
+    grid-template-columns: 1fr;          /* as duas fotos pequenas ficam uma sobre a outra */
+  }
+  .espaco-alto {
+    height: 340px;
+  }
+  .galeria,
+  .convite,
+  .capitulo {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+  .auth-lateral {
+    min-height: 260px;
+  }
+  .cartao-pergunta,
+  .guia-quiz {
+    padding: 22px;
+  }
+  .acoes-quiz .botao {
+    width: 100%;                         /* botões do quiz ocupam a largura toda no celular */
+  }
+  .grafico-cartao {
+    padding: 20px;
+  }
+  .metrica strong {
+    font-size: 48px;
+  }
+}
