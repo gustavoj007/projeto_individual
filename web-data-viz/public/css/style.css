@@ -130,7 +130,10 @@ h3 {
   color: var(--texto);
   text-decoration: none;                 /* tira o sublinhado do link */
 }
-
+.marca img {
+  width: 30px;
+  height: 30px;
+}
 /* Bandeirinha quadriculada: grade de 3 colunas com 9 quadradinhos */
 .xadrez {
   display: grid;                         /* grid = organiza em linhas e colunas */
