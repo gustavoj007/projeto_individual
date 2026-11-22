@@ -457,7 +457,7 @@ h3 {
 /* Grade: uma coluna grande + uma coluna com duas fileiras */
 .grade-fotos {
   display: grid;
-  grid-template-columns: 1fr 1.15fr;
+  grid-template-columns: 1.06fr 1fr;
   gap: 16px;
 }
 .grade-fotos-lado {
@@ -481,7 +481,7 @@ h3 {
   align-items: flex-end;                 /* a legenda fica no rodapé do espaço */
 }
 .espaco-alto {
-  height: 444px;
+  height: 500px;
 }
 
 /* A foto cobre o espaço inteiro */
@@ -491,6 +491,10 @@ h3 {
   width: 100%;
   height: 100%;
   object-fit: cover;                     /* preenche o espaço cortando as sobras, sem deformar */
+}
+
+.fotoLado {
+  height: 400px;
 }
 
 /* Legenda por cima da foto. O degradê escuro embaixo ajuda a ler o texto
