@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Entrar · Paixão em Alta Velocidade</title>
+    <link rel="icon" href="assets/icon/logo-xadrez.ico" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <header class="cabecalho">
+      <a class="marca" href="index.html">
+        <img src="assets/icon/logo-xadrez.png" />
+        <span>PAIXÃO EM<br />ALTO VELOCIDADE</span>
+      </a>
+
+      <nav class="menu" aria-label="Navegação principal">
+        <a href="index.html">Home</a>
+        <a href="historia.html">Minha história</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="desempenho.html" id="link-desempenho">Meu desempenho</a>
+      </nav>
+
+      <a
+        href="login.html"
+        id="botao-conta"
+        class="botao botao-contorno botao-pequeno"
+        >Entrar</a
+      >
+    </header>
+
+    <main>
+      <div class="auth">
+        <aside class="auth-lateral">
+          <div class="etiqueta">F1 x ENDURANCE / UMA PAIXÃO PESSOAL</div>
+          <div>
+            <h1>A PAIXÃO NÃO<br />FICA NOS BOXES.</h1>
+            <p>
+              Volte para o seu espaço e continue descobrindo o que move o
+              automobilismo.
+            </p>
+            <span class="mono">⚑ GUSTAVO DE JESUS SILVA / 2026</span>
+          </div>
+        </aside>
+
+        <section class="auth-painel">
+          <div>
+            <div class="etiqueta">SEU ESPAÇO NO PADDOCK</div>
+            <h1>BOM TER VOCÊ<br />DE VOLTA.</h1>
+            <p>
+              Entre para acessar seu desempenho e continuar aprendendo sobre F1
+              e endurance.
+            </p>
+          </div>
+
+          <div class="formulario">
+            <label class="campo">
+              E-mail
+              <input
+                type="email"
+                id="email"
+                placeholder="seuemail@exemplo.com"
+                autocomplete="email"
+              />
+            </label>
+
+            <label class="campo">
+              Senha
+              <input
+                type="password"
+                id="senha"
+                placeholder="Digite sua senha"
+                autocomplete="current-password"
+              />
+            </label>
+
+            <label class="campo campo-check">
+              <input type="checkbox" onclick="alterarSenha()" />
+              Mostrar senha
+            </label>
+
+            <p id="mensagem" class="mensagem" hidden></p>
+
+            <button
+              type="button"
+              id="botao-enviar"
+              class="botao botao-vermelho"
+              onclick="entrar()"
+            >
+              Entrar na minha conta →
+            </button>
+          </div>
+
+          <p class="auth-troca">
+            Ainda não tem uma conta?
+            <a href="cadastro.html">Cadastre-se</a>
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="rodape">
+      <div>
+        <p>
+          © 2026 Gustavo de Jesus Silva · Análise e Desenvolvimento de Sistemas
+          · SPTECH
+        </p>
+        <small>
+          Projeto acadêmico pessoal, sem finalidade comercial. Não oficial e sem
+          vínculo com a F1 ou o WEC.
+        </small>
+      </div>
+      <span class="mono">FEITO DE PAIXÃO. EM PT-BR.</span>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/comum.js"></script>
+    <script src="js/usuarios.js"></script>
+  </body>
+</html>
