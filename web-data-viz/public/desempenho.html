@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meu desempenho · Paixão em Alta Velocidade</title>
+    <link rel="stylesheet" href="assets/icon/logo-xadrez.ico" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="cabecalho">
+      <a class="marca" href="index.html">
+        <img src="assets/icon/logo-xadrez.png" />
+        <span>PAIXÃO EM<br />ALTO VELOCIDADE</span>
+      </a>
+
+      <nav class="menu" aria-label="Navegação principal">
+        <a href="index.html">Home</a>
+        <a href="historia.html">Minha história</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="desempenho.html" id="link-desempenho" class="ativo"
+          >Meu desempenho</a
+        >
+      </nav>
+
+      <a
+        href="login.html"
+        id="botao-conta"
+        class="botao botao-contorno botao-pequeno"
+        >Entrar</a
+      >
+    </header>
+
+    <main class="desempenho-pagina">
+      <p id="carregando-painel" class="dica">Carregando seus resultados...</p>
+      <div id="erro-painel" class="estado-erro" hidden>
+        <p class="mensagem mensagem-erro">
+          Não foi possível carregar seus resultados. Confira se a API está
+          ligada e tende de novo.
+        </p>
+        <button
+          type="button"
+          class="botao botao-vermelho"
+          onclick="iniciarPainel()"
+        >
+          Tentar de novo
+        </button>
+      </div>
+
+      <section id="sem-dados" class="sem-dados" hidden>
+        <div class="etiqueta">SEU RITMO DE APRENDIZADO</div>
+        <h1>NENHUMA VOLTA <br />REGISTRADA AINDA.</h1>
+        <p>Faça o quiz uma vez e seus resultados aparecem aqui.</p>
+        <a class="botao botao-vermelho" href="quiz.html">Fazer o quiz →</a>
+      </section>
+
+      <div id="painel" hidden>
+        <div>
+          <div class="etiqueta">SEU RITMO DE APRENDIZADO</div>
+          <h1>OLÁ, <span id="nome-usuario"></span>. VAMOS EVOLUIR?</h1>
+          <p>
+            Cada resposta é uma oportunidade de conhecer melhor automobilismo.
+          </p>
+        </div>
+        <a class="botao botao-vermelho" href="quiz.html">Nova tentativa →</a>
+      </div>
+
+      <div class="seletor-tentativa">
+        <button
+          type="button"
+          id="botao-anterior"
+          class="botao botao-contorno botao-pequeno"
+          onclick="tentativaAnterior()"
+        >
+          ← Anterior
+        </button>
+        <button
+          type="button"
+          id="botao-proxima-tentativa"
+          class="botao botao-contorno botao-pequeno"
+          onclick="proximaTentativa()"
+        >
+          Próxima →
+        </button>
+      </div>
+
+      <h2 class="titulo-secao">RESUMO DA SUA VOLTA</h2>
+      <div class="cartoes-metricas">
+        <section class="metrica">
+          <span>Pontuação da tentativa selecionada</span>
+          <strong><span id="pontuacao-selecionada"></span><em>/ 10</em></strong>
+        </section>
+        <section class="metrica">
+          <span>Total de acertos (todas as tentativas)</span>
+          <strong><span id="total-acertos"></span><em>acertos</em></strong>
+        </section>
+        <section class="metrica">
+          <span>Tentativas concluídas</span>
+          <strong><span id="numero-tentivas"></span><em>tentativas</em></strong>
+        </section>
+      </div>
+
+      <div class="graficos">
+        <section class="grafico-cartao">
+          <h2>ACERTOS POR CATEGORIA</h2>
+          <p>Tentativa selecionada • aproveitamento por tema (%)</p>
+          <div class="grafico-caixa">
+            <div id="grafico-linha" class="grafico-linha"></div>
+          </div>
+        </section>
+
+        <section class="grafico-cartao">
+          <h2>CADA TENTATIVA, UM AVANÇO.</h2>
+          <p>
+            Sua pontuação ao longo das tentativas (o ponto branco é a
+            selecionada)
+          </p>
+          <div class="grafico-caixa">
+            <div id="grafica-linha" class="grafico-linha"></div>
+          </div>
+        </section>
+      </div>
+
+      <p id="texto-foco" class="dica-foco"></p>
+
+      <h2 class="titulo-secao">SEU HISTÓRICO</h2>
+      <div class="tabela-rolagem">
+        <table class="historico">
+          <thead>
+            <tr>
+              <th>TENTATIVA</th>
+              <th>DATA E HORA</th>
+              <th>PONTUAÇÃO</th>
+              <th>PILOTOS</th>
+              <th>EQUIPES</th>
+              <th>HISTÓRIA</th>
+              <th>REGRAS</th>
+            </tr>
+          </thead>
+          <tbody id="corpo-historico"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <footer class="rodape">
+      <div>
+        <p>
+          © 2026 Gustavo de Jesus Silva · Análise e Desenvolvimento de Sistemas
+          · SPTECH
+        </p>
+        <small
+          >Projeto acadêmico pessoal, sem finalidade comercial. Não oficial e
+          sem vínculo com a F1 ou o WEC.
+        </small>
+      </div>
+      <span class="mono">FEITO DE PAIXÃO. EM PT-BR.</span>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/comum.js"></script>
+    <script src="js/desempenho.js"></script>
+  </body>
+</html>
