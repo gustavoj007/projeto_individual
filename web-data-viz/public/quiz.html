@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz · Paixão em Alta Velocidade</title>
+    <link rel="icon" href="assets/icon/logo-xadrez.ico" />
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="cabecalho">
+      <a class="marca" href="index.html">
+        <img src="assets/icon/logo-xadrez.png" />
+        <span>PAIXÃO EM<br />ALTO VELOCIDADE</span>
+      </a>
+
+      <nav class="menu" aria-label="Navegação principal">
+        <a href="index.html">Home</a>
+        <a href="historia.html">Minha história</a>
+        <a href="quiz.html" class="ativo">Quiz</a>
+        <a href="desempenho.html" id="link-desempenho">Meu desempenho</a>
+      </nav>
+
+      <a
+        href="login.html"
+        id="botao-conta"
+        class="botao botao-contorno botao-pequeno"
+        >Entrar</a
+      >
+    </header>
+
+    <main>
+      <section id="estado-quiz" class="estado-pagina">
+        <p id="carregando" class="dica">Carregando as perguntas...</p>
+        <div id="erro-quiz" class="estado-erro" hidden>
+          <p class="mensagem mensagem-erro" role="alert">
+            Não foi possível carregar as perguntas. Confira se a API está ligada
+            e tente de novo.
+          </p>
+          <button
+            type="button"
+            class="botao botao-vermelho"
+            onclick="iniciarQuiz()"
+          >
+            Tentar de novo
+          </button>
+        </div>
+      </section>
+
+      <div id="area-quiz" class="quiz-pagina" hidden>
+        <div class="quiz-titulo">
+          <div class="etiqueta">QUIZ / F1 + WEC</div>
+          <h1>CONHECIMENTO EM PISTA.</h1>
+          <p>
+            Teste o que você sabe, descubra algo novo e acompanhe a sua
+            evolução.
+          </p>
+        </div>
+
+        <div class="quiz-layout">
+          <section class="cartao-pergunta">
+            <div class="pergunta-topo">
+              <span>PERGUNTA <b id="numero-pergunta">1</b> / 10</span>
+              <span id="categoria-pergunta" class="categoria-selo"
+                >Categoria</span
+              >
+            </div>
+
+            <div id="progresso" class="progresso" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+              ><i></i>
+            </div>
+
+            <h2 id="enunciado"></h2>
+            <p class="dica">
+              Selecione uma alternativa. Há apenas uma resposta correta.
+            </p>
+
+            <div class="alternativas">
+              <input type="radio" name="alternativa" id="alt-0" />
+              <label for="alt-0" id="rotulo-0" class="alternativa">
+                <b>A</b><span id="texto-0"></span>
+              </label>
+
+              <input type="radio" name="alternativa" id="alt-1" />
+              <label for="alt-1" id="rotulo-1" class="alternativa">
+                <b>B</b><span id="texto-1"></span>
+              </label>
+
+              <input type="radio" name="alternativa" id="alt-2" />
+              <label for="alt-2" id="rotulo-2" class="alternativa">
+                <b>C</b><span id="texto-2"></span>
+              </label>
+
+              <input type="radio" name="alternativa" id="alt-3" />
+              <label for="alt-3" id="rotulo-3" class="alternativa">
+                <b>D</b><span id="texto-3"></span>
+              </label>
+            </div>
+
+            <div class="acoes-quiz">
+              <button
+                type="button"
+                id="botao-confirmar"
+                class="botao botao-vermelho"
+                onclick="confirmarResposta()"
+              >
+                Confirmar resposta →
+              </button>
+
+              <button
+                type="button"
+                id="botao-proxima"
+                class="botao botao-vermelho"
+                onclick="proximaPergunta()"
+                hidden
+              >
+                Próxima pergunta →
+              </button>
+            </div>
+          </section>
+
+          <aside class="guia-quiz">
+            <h2>NO SEU TEMPO.<br />NO SEU RITMO.</h2>
+            <p>
+              10 perguntas sorteadas, 4 alternativas e uma resposta correta por
+              pergunta.
+            </p>
+            <ul>
+              <li>Próxima pergunta →</li>
+              <li>Sem limite de tempo</li>
+              <li>Sem ranking entre usuários</li>
+              <li>Pilotos · Equipes · História · Regras</li>
+            </ul>
+            <a href="desempenho.html">Ver meu desempenho ↗</a>
+          </aside>
+        </div>
+      </div>
+
+      <section id="resultado-quiz" class="resultado-quiz" hidden>
+        <div class="etiqueta">VOLTA CONCLUÍDA</div>
+        <h1 id="pontuação-final">0/10</h1>
+        <h2>VOCÊ CRUZOU A LINHA DE CHEGADA.</h2>
+        <p>
+          Seu resultado é enviado para o servidor e fica disponível no painel de
+          desempenho.
+        </p>
+
+        <ul class="resumo-categorias">
+          <li>Pilotos: <strong id="resumo-pilotos"></strong></li>
+          <li>Equipes: <strong id="resumo-equipes"></strong></li>
+          <li>História: <strong id="resumo-historia"></strong></li>
+          <li>Regras: <strong id="resumo-regras"></strong></li>
+        </ul>
+
+        <p id="aviso-registro" class="mensagem" role="status" hidden></p>
+
+        <div class="grupo-botoes">
+          <a class="botao botao-vermelho" href="desempenho.html"
+            >Ver meu desempenho →</a
+          >
+          <button
+            type="button"
+            class="botao botao-contorno"
+            onclick="iniciarQuiz()"
+          >
+            Nova tentativa
+          </button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
