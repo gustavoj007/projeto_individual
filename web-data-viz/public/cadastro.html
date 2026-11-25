@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cadastro · Paixão em Alta Velocidade</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="cabecalho">
+      <a class="marca" href="index.html">
+        <span class="xadrez" aria-hidden="true">
+          <img src="assets/icon/logo-xadrez.ico" />
+        </span>
+        <span>PAIXÃO EM<br />ALTA VELOCIDADE</span>
+      </a>
+
+      <nav class="menu">
+        <a href="index.html">Home</a>
+        <a href="historia.html">Minha história</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="desempenho.html" id="link-desempenho">Meu desempenho</a>
+      </nav>
+
+      <a
+        href="login.html"
+        id="botao-conta"
+        class="botao botao-contorno botao-pequeno"
+        >Entrar</a
+      >
+    </header>
+
+    <main>
+      <div class="auth">
+        <aside class="auth-lateral">
+          <div class="etiqueta">F1 × ENDURANCE / UMA PAIXÃO PESSOAL</div>
+          <div>
+            <h1>TODO GRANDE <br />COMEÇO TEM <br />UMA LARGADA.</h1>
+            <p>
+              Crie seu espaço para aprender, testar seus conhecimentos e
+              acompanhar cada evolução.
+            </p>
+            <span class="mono">⚑ GUSTAVO DE JESUS SILVA / 2026</span>
+          </div>
+        </aside>
+
+        <section class="auth-painel">
+          <div>
+            <div class="etiqueta">SUA PRIMEIRA LARGADA</div>
+            <h1>CRIE SUA CONTA.</h1>
+            <p>
+              Seu próximo passo para aprender mais sobre o universo que me move.
+            </p>
+          </div>
+
+          <div class="formulario">
+            <label class="campo">
+              Nome
+              <input
+                type="text"
+                id="nome"
+                placeholder="Seu nome"
+                autocomplete="name"
+              />
+            </label>
+
+            <label class="campo">
+              E-mail
+              <input
+                type="email"
+                id="email"
+                placeholder="seuemail@exemplo.com"
+                autocomplete="email"
+              />
+            </label>
+
+            <label class="campo">
+              Senha
+              <input
+                type="password"
+                id="senha"
+                placeholder="Crie uma senha (mínimo de 8 caracteres, 1 caractere maiúsculo, numero e símbolo)"
+                autocomplete="new-password"
+              />
+            </label>
+
+            <label class="campo">
+              Senha
+              <input
+                type="password"
+                id="confirmar"
+                placeholder="Digite a senha novamente"
+                autocomplete="new-password"
+              />
+            </label>
+
+            <label class="campo campo-check">
+              <input type="checkbox" onclick="alterarSenha()" />
+              Mostrar senhas
+            </label>
+
+            <p id="mensagem" class="mensagem" hidden></p>
+
+            <button
+              type="button"
+              id="botao-enviar"
+              class="botao botao-vermelho"
+              onclick="cadastrar()"
+            >
+              Criar minha conta →
+            </button>
+          </div>
+
+          <p class="auth-troca">
+            Já está no grid?
+            <a href="login.html">Entre na sua conta</a>
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="rodape">
+      <div>
+        <p>
+          © 2026 Gustavo de Jesus Silva · Análise e Desenvolvimento de Sistemas
+          · SPTECH
+        </p>
+        <small>
+          Projeto acadêmico pessoal, sem finalidade comercial. Não oficial e sem
+          vínculo com a F1 ou o WEC.
+        </small>
+      </div>
+      <span class="mono">FEITO DE PAIXÃO. EM PT-BR.</span>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/comum.js"></script>
+    <script src="js/usuarios.js"></script>
+  </body>
+</html>
