@@ -1244,79 +1244,12 @@ h3 {
   color: var(--texto-suave);
   font-size: 12px;
 }
-/* A caixa que guarda cada gráfico (altura fixa; o gráfico preenche toda ela) */
+/* A caixa que guarda cada gráfico. O Chart.js precisa de "position: relative"
+   e de uma altura definida para desenhar o gráfico do tamanho certo. */
 .grafico-caixa {
+  position: relative;
   height: 280px;
   margin-top: 20px;
-}
-
-/* ---- GRÁFICO DE BARRAS (feito com <div>, sem biblioteca) ----
-   O desempenho.js cria uma ".coluna" para cada categoria. Dentro dela:
-   o valor em %, o "trilho" cinza com a barra vermelha por dentro, o nome e a fração. */
-.grafico-barras {
-  height: 100%;
-  display: flex;
-  justify-content: space-around;
-  gap: 12px;
-}
-.coluna {
-  flex: 1;
-  max-width: 90px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-.coluna-valor {
-  font: 400 12px var(--fonte-mono);
-}
-.coluna-trilho {
-  flex: 1;                               /* o trilho ocupa toda a altura que sobra */
-  width: 100%;
-  display: flex;
-  align-items: flex-end;                 /* a barra cresce de baixo para cima */
-  background: var(--painel-claro);
-}
-.coluna-barra {
-  width: 100%;                           /* a altura (em %) é definida pelo JavaScript */
-  background: var(--vermelho);
-}
-.coluna-nome {
-  font-size: 13px;
-}
-.coluna-fracao {
-  color: var(--texto-suave);
-  font: 400 11px var(--fonte-mono);
-}
-
-/* ---- GRÁFICO DE LINHA (um desenho SVG montado pelo JavaScript) ----
-   As classes abaixo pintam cada parte do desenho. */
-.grafico-linha svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.grafico-linha .grade {                  /* as linhas horizontais de fundo */
-  stroke: var(--linha);
-  stroke-width: 1;
-}
-.grafico-linha .eixo {                   /* os números nas laterais e embaixo */
-  fill: var(--texto-suave);
-  font-size: 12px;
-}
-.grafico-linha .linha {                  /* a linha que liga as tentativas */
-  fill: none;
-  stroke: var(--vermelho);
-  stroke-width: 3;
-  stroke-linejoin: round;
-}
-.grafico-linha .ponto {                  /* cada tentativa */
-  fill: var(--vermelho);
-}
-.grafico-linha .ponto-selecionado {      /* a tentativa selecionada: maior e branca */
-  fill: var(--texto);
-  stroke: var(--vermelho);
-  stroke-width: 3;
 }
 
 /* A dica "Seu próximo foco" */

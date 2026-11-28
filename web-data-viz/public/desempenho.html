@@ -74,6 +74,7 @@
         >
           ← Anterior
         </button>
+        <span id="texto-tentativa"></span>
         <button
           type="button"
           id="botao-proxima-tentativa"
@@ -96,16 +97,22 @@
         </section>
         <section class="metrica">
           <span>Tentativas concluídas</span>
-          <strong><span id="numero-tentivas"></span><em>tentativas</em></strong>
+          <strong><span id="numero-tentativas"></span><em>tentativas</em></strong>
         </section>
       </div>
+
+      <p id="aviso-grafico" class="mensagem mensagem-erro" role="alert" hidden>
+        Não foi possível carregar os gráficos. Confira sua conexão com a internet
+        (o Chart.js é carregado pela CDN).
+      </p>
 
       <div class="graficos">
         <section class="grafico-cartao">
           <h2>ACERTOS POR CATEGORIA</h2>
           <p>Tentativa selecionada • aproveitamento por tema (%)</p>
           <div class="grafico-caixa">
-            <div id="grafico-linha" class="grafico-linha"></div>
+            <canvas id="grafico-barras" role="img"
+              aria-label="Gráfico de barras com o aproveitamento por categoria na tentativa selecionada"></canvas>
           </div>
         </section>
 
@@ -116,7 +123,8 @@
             selecionada)
           </p>
           <div class="grafico-caixa">
-            <div id="grafica-linha" class="grafico-linha"></div>
+            <canvas id="grafico-linha" role="img"
+              aria-label="Gráfico de linha com a pontuação de cada tentativa"></canvas>
           </div>
         </section>
       </div>
@@ -156,8 +164,8 @@
       <span class="mono">FEITO DE PAIXÃO. EM PT-BR.</span>
     </footer>
 
-    <script src="js/config.js"></script>
     <script src="js/comum.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="js/desempenho.js"></script>
   </body>
 </html>
