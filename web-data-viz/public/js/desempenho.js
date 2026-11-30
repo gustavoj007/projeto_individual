@@ -199,10 +199,127 @@ function desenharGraficos() {
           legend: { display: false },
         },
         scales: {
-            y: {min: 0, max: 10, ticks: {stepSize: 1}}
-        }
+          y: { min: 0, max: 10, ticks: { stepSize: 1 } },
+        },
       },
     });
   }
 }
 
+function atualizarDica() {
+  let menorPorcentagem = 101;
+  let categoriaFoco = "";
+
+  for (let i = 0; i < categorias.length; i++) {
+    let nome = categorias[i];
+    let acertosCategoria = 0;
+    let totalCategoria = 0;
+    for (let j = 0; j < minhasTentativas.length; j++) {
+      acertosCategoria =
+        acertosCategoria + minhasTentativas[j]["acertos_" + nome];
+      totalCategoria = totalCategoria + minhasTentativas[j]["total_" + nome];
+    }
+    if (totalCategoria > 0) {
+      let porcentagem = Math.round((acertosCategoria / totalCategoria) * 100);
+      if (porcentagem < menorPorcentagem) {
+        menorPorcentagem = porcentagem;
+        categoriaFoco = nome;
+      }
+    }
+  }
+
+  let = texto = document.getElementById("texto-foco");
+  if (categoriaFoco == "") {
+    texto.textContent = "Faça o quiz para descobrir seu próximo foco.";
+  } else if (menorPorcentagem == 100) {
+    texto.textContent = "Você acertou tudo até agora. Continue assim!";
+  } else {
+    texto.textContent =
+      "Seu próximo foco: " +
+      nomesCategorias[categoriaFoco] +
+      " (" +
+      menorPorcentagem +
+      "% de acertos até agora). Revise o tema e tente de novo, no seu tempo.";
+  }
+}
+
+function montarHistorico() {
+  let corpo = document.getElementById("corpo-historico");
+  corpo.innerHTML = "";
+
+  for (let i = minhasTentativas.length - 1; i >= 0; i--) {
+    let tentativa = minhasTentativas[i];
+    let atributoClasse = "";
+    if (i == indiceSelecionado) {
+        atributoClasse = ' class="linha-selecionada"';
+    }
+    corpo.innerHTML =
+      corpo.innerHTML +
+      "<tr" + atributoClasse + ">" +
+      "<td>" + (i + 1) + "</td>" +
+      "<td>" + tentativa.data_texto + "</td>" +
+      "<td>" + tentativa.pontuacao + "/10</td>" +
+      "<td>" + tentativa.acertos_pilotos + "/" + tentativa.total_pilotos + "</td>" +
+      "<td>" + tentativa.acertos_equipes + "/" + tentativa.total_equipes + "</td>" +
+      "<td>" + tentativa.acertos_historia + "/" + tentativa.total_historia + "</td>" +
+      "<td>" + tentativa.acertos_regras + "/" + tentativa.total_regras + "</td>" +
+      "</tr>";
+  }
+}
+
+function atualizarTudo() {
+  atualizarSeletor();
+  atualizarCartoes();
+  desenharGraficos();
+  atualizarDica();
+  montarHistorico();
+}
+
+function tentativaAnterior() {
+  if (indiceSelecionado > 0) {
+    indiceSelecionado = indiceSelecionado - 1;
+    atualizarTudo();
+  }
+}
+
+function proximaTentativa() {
+  if (indiceSelecionado < minhasTentativas.length - 1) {
+    indiceSelecionado = indiceSelecionado + 1;
+    atualizarTudo();
+  }
+}
+
+function mostrarPainel() {
+  document.getElementById("carregando-painel").hidden = true;
+  document.getElementById("erro-painel").hidden = true;
+
+  if (minhasTentativas.length == 0) {
+    document.getElementById("sem-dados").hidden = false;
+    document.getElementById("painel").hidden = true;
+  } else {
+    document.getElementById("sem-dados").hidden = true;
+    document.getElementById("painel").hidden = false;
+
+    let primeiroNome = usuarioLogado.nome.split(" ")[0];
+    document.getElementById("nome-usuario").textContent = primeiroNome.toUpperCase();
+
+    indiceSelecionado = minhasTentativas.length - 1;
+
+    atualizarTudo();
+  }
+}
+
+function iniciarPainel() {
+  document.getElementById("carregando-painel").hidden = false;
+  document.getElementById("erro-painel").hidden = true;
+  document.getElementById("sem-dados").hidden = true;
+  document.getElementById("painel").hidden = true;
+
+  carregarTentativas();
+}
+
+if (usuarioLogado == null) {
+  window.location.href = "login.html";
+} else {
+  iniciarPainel();
+}
