@@ -16,7 +16,7 @@ let acertos = 0;
 let resultado = {};
 let respostasDadas = [];
 let pedidoPerguntas = null;
-let pedidosRegistro = null;
+let pedidoRegistro = null;
 
 function mostrarErroQuiz() {
   document.getElementById("estado-quiz").hidden = false;
@@ -207,4 +207,73 @@ function confirmarResposta() {
       botaoProxima.textContent = "Próxima pergunta →";
     }
   }
+}
+
+function proximaPergunta() {
+  indiceAtual = indiceAtual + 1;
+  if (indiceAtual < perguntasDoQuiz.length) {
+    mostrarPergunta();
+  } else {
+    finalizarQuiz();
+  }
+}
+
+function aoRegistrarTentativas() {
+  let aviso = document.getElementById("aviso-registro");
+
+  if (pedidoRegistro.status >= 200 && pedidoRegistro.status < 300) {
+    aviso.textContent =
+      'Tentativa registrada! Veja sua evolução na aba "Meu desempenho".';
+    aviso.className = "mensagem mensagem-sucesso";
+  } else {
+    aviso.textContent =
+      "Não foi possível registrar esta tentativa. O resultado acima não foi salvo.";
+    aviso.className = "mensagem mensagem-erro";
+  }
+}
+
+function aoFalharRegistro() {
+  let aviso = document.getElementById("aviso-registro");
+  aviso.textContent =
+    "Sem conexão com o servidor: esta tentativa não foi salva.";
+  aviso.className = "mensagem mensagem-erro";
+}
+
+function finalizarQuiz() {
+  document.getElementById("area-quiz").hidden = true;
+  document.getElementById("resultado-quiz").hidden = false;
+
+  document.getElementById("pontuacao-final").textContent =
+    acertos + "/" + perguntasDoQuiz.length;
+
+  document.getElementById("resumo-pilotos").textContent =
+    resultado.acertos_pilotos + "/" + resultado.total_pilotos;
+  document.getElementById("resumo-equipes").textContent =
+    resultado.acertos_equipes + "/" + resultado.total_equipes;
+  document.getElementById("resumo-historia").textContent =
+    resultado.acertos_historia + "/" + resultado.total_historia;
+  document.getElementById("resumo-regras").textContent =
+    resultado.acertos_regras + "/" + resultado.total_regras;
+
+  let aviso = document.getElementById("aviso-registro");
+  aviso.textContent = "Salvando sua tentativa...";
+  aviso.className = "mensagem mensagem-info";
+  aviso.hidden = false;
+
+  let dados = {
+    id_usuario: Number(usuarioLogado.id),
+    respostas: respostasDadas
+  };
+  pedidoRegistro = new XMLHttpRequest();
+  pedidoRegistro.open("POST", rotaRespostas);
+  pedidoRegistro.setRequestHeader("Content-Type", "application/json");
+  pedidoRegistro.onload = aoRegistrarTentativa;
+  pedidoRegistro.onerror = aoFalharRegistro;
+  pedidoRegistro.send(JSON.stringify(dados));
+}
+
+if(usuarioLogado == null) {
+  window.location.href = "login.html";
+} else {
+  iniciarQuiz();
 }
