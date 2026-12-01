@@ -38,7 +38,7 @@ function mostrarErroPainel() {
 
 function carregarTentativas() {
   pedidoTentativas = new XMLHttpRequest();
-  pedidoTentativas.open("GET", rotaDadosPainel + usuarioLogado.id);
+  pedidoTentativas.open("GET", rotaDadosPainel + "/" + usuarioLogado.id);
   pedidoTentativas.onload = aoCarregarTentativas;
   pedidoTentativas.onerror = mostrarErroPainel;
   pedidoTentativas.send();
@@ -79,7 +79,7 @@ function atualizarSeletor() {
   if (indiceSelecionado == minhasTentativas.length - 1) {
     botaoProxima.disabled = true;
   } else {
-    botaoProxima.disabled = true;
+    botaoProxima.disabled = false;
   }
 }
 
@@ -127,7 +127,7 @@ function desenharGraficos() {
         porcentagem = Math.round((acertosCategoria / totalCategoria) * 100);
       }
       rotulos.push(
-        nomesCategorias[nome] +
+        nomeCategorias[nome] +
           " (" +
           acertosCategoria +
           "/" +
@@ -228,7 +228,7 @@ function atualizarDica() {
     }
   }
 
-  let = texto = document.getElementById("texto-foco");
+  let texto = document.getElementById("texto-foco");
   if (categoriaFoco == "") {
     texto.textContent = "Faça o quiz para descobrir seu próximo foco.";
   } else if (menorPorcentagem == 100) {
@@ -236,7 +236,7 @@ function atualizarDica() {
   } else {
     texto.textContent =
       "Seu próximo foco: " +
-      nomesCategorias[categoriaFoco] +
+      nomeCategorias[categoriaFoco] +
       " (" +
       menorPorcentagem +
       "% de acertos até agora). Revise o tema e tente de novo, no seu tempo.";

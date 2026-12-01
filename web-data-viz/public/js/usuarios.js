@@ -2,14 +2,14 @@ let paginaAposLogin = "quiz.html";
 let textoMensagem = "";
 let tipoMensagem = "";
 let pedidoCadastro = null;
-let pedidologin = null;
+let pedidoLogin = null;
 
 function mostrarMensagem() {
   let caixa = document.getElementById("mensagem");
   caixa.textContent = textoMensagem;
   caixa.className = "mensagem mensagem-" + tipoMensagem;
 
-  caixa.hidde = false;
+  caixa.hidden = false;
 }
 
 function alterarSenha() {
@@ -27,8 +27,12 @@ function alterarSenha() {
   }
 }
 
-function irParaLogin() {
+function liberarBotao() {
   document.getElementById("botao-enviar").disabled = false;
+}
+
+function irParaLogin() {
+  window.location.href = "login.html";
 }
 
 function aoFalharRede() {
@@ -102,7 +106,7 @@ function cadastrar() {
 
     pedidoCadastro = new XMLHttpRequest();
     pedidoCadastro.open("POST", enderecoApi + rotaCadastrar);
-    pedidoCadastro.setRequestHeader("Content-Type", "aplication/json");
+    pedidoCadastro.setRequestHeader("Content-Type", "application/json");
     pedidoCadastro.onload = aoCadastrar;
     pedidoCadastro.onerror = aoFalharRede;
     pedidoCadastro.send(JSON.stringify(dados));
@@ -118,7 +122,7 @@ function aoCadastrar() {
     mostrarMensagem();
     setTimeout(irParaLogin, 1500);
   } else if (status == 409) {
-    textMensagem = "Já existe uma conta com este e-mail. Tente entrar.";
+    textoMensagem = "Já existe uma conta com este e-mail. Tente entrar.";
     tipoMensagem = "erro";
     mostrarMensagem();
     liberarBotao();
@@ -126,7 +130,7 @@ function aoCadastrar() {
     textoMensagem = "Não foi possível criar a conta. Confira os dados ou tente outro e-mail.";
     tipoMensagem = "erro";
     mostrarMensagem();
-    liberBotao();
+    liberarBotao();
   }
 }
 
@@ -170,12 +174,12 @@ function aoEntrar() {
     textoMensagem = "E-mail ou senha incorretos.";
     tipoMensagem = "erro";
     mostrarMensagem();
-    liberBotao();
+    liberarBotao();
   } else {
     textoMensagem = "Não foi possível entrar agora. Tente novamente em instantes."
     tipoMensagem = "erro";
     mostrarMensagem();
-    liberBotao();
+    liberarBotao();
   }
 }
 

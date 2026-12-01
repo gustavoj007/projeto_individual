@@ -62,9 +62,9 @@ function sortearPerguntas() {
 
 function aoCarregarPerguntas() {
   if (pedidoPerguntas.status == 200) {
-    perguntasDoQuiz = JSON.parse(pedidoPerguntas.responseText);
+    todasPerguntas = JSON.parse(pedidoPerguntas.responseText);
 
-    if (perguntasDoQuiz.length > 0) {
+    if (todasPerguntas.length > 0) {
       sortearPerguntas();
       comecarQuiz();
     } else {
@@ -193,7 +193,7 @@ function confirmarResposta() {
         pergunta.resposta_correta.toUpperCase() +
         ". " +
         pergunta.explicacao;
-      feedback.className = "mesagem mensagem-erro";
+      feedback.className = "mensagem mensagem-erro";
     }
     feedback.hidden = false;
 
@@ -267,7 +267,7 @@ function finalizarQuiz() {
   pedidoRegistro = new XMLHttpRequest();
   pedidoRegistro.open("POST", rotaRespostas);
   pedidoRegistro.setRequestHeader("Content-Type", "application/json");
-  pedidoRegistro.onload = aoRegistrarTentativa;
+  pedidoRegistro.onload = aoRegistrarTentativas;
   pedidoRegistro.onerror = aoFalharRegistro;
   pedidoRegistro.send(JSON.stringify(dados));
 }
