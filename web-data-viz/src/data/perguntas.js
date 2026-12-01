@@ -1,4 +1,4 @@
-let perguntas = [
+var perguntas = [
   {
     "id": 1,
     "categoria": "pilotos",
